@@ -1,0 +1,26 @@
+{
+  "username": "octocat",
+  "name": "Asha Verma",
+  "roles": ["Full-stack", "AI & ML"],
+  "chips": ["Computer Science student", "Pune, India"],
+  "theme": "aurora",
+  "intro": "I'm a computer science student. I build web apps and small machine learning tools.",
+  "orbit": ["react", "python", "typescript", "nodejs", "docker", "postgresql", "pytorch", "git"],
+  "skills": [
+    {"title": "Languages", "icons": ["python", "typescript", "java", "cplusplus"]},
+    {"title": "Web", "icons": ["react", "nextjs", "nodejs", "tailwindcss"]},
+    {"title": "Machine learning", "icons": ["pytorch", "scikitlearn", "pandas", "numpy"]},
+    {"title": "Databases and tools", "icons": ["postgresql", "mongodb", "docker", "git"]}
+  ],
+  "projects": [
+    {"name": "Trail Planner", "description": "Plans walking routes around a city and shortens the path between stops.", "url": "https://github.com/octocat/Hello-World", "icons": ["react", "python"], "art": "route"},
+    {"name": "Leaf Doctor", "description": "Spots plant diseases from a photo of a leaf.", "url": "https://github.com/octocat/Hello-World", "icons": ["pytorch", "fastapi"], "art": "network", "button": "Live demo"}
+  ],
+  "more": "",
+  "links": [
+    {"label": "LinkedIn", "handle": "Asha Verma", "url": "https://www.linkedin.com/", "icon": "linkedin"},
+    {"label": "LeetCode", "handle": "ashaverma", "url": "https://leetcode.com/", "icon": "leetcode"}
+  ],
+  "skip": [],
+  "credit": true
+}

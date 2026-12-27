@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build an example with live GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sed 's/"octocat"/"siliconstardust"/' profile-stardust/profile.example.json > profile.json
+          python profile-stardust/build.py profile.json out
+          python profile-stardust/preview.py out
+          python -c "import glob, xml.dom.minidom as x; [x.parse(f) for f in glob.glob('out/assets/*.svg')]"
+          grep -q "Recently pushed" out/README.md
+          grep -q "^- \[" out/README.md
+          sed -n '/recent:start/,/recent:end/p' out/README.md
+          grep -o 'aria-label="[^"]*"' out/assets/activity.svg
