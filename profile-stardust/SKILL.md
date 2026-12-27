@@ -13,7 +13,7 @@ Turn a plain GitHub profile into an animated dark page built from the person's r
 - a constellation of the last 12 months, one star per active day, redrawn daily by a GitHub Action
 - link buttons and a list of recently pushed repos
 
-Everything is SVG stored in their own repo. The scripts use only the Python 3.9+ standard library.
+Everything is SVG stored in their own repo. The scripts use only the Python 3.10+ standard library.
 
 ## Files
 

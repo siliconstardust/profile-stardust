@@ -3,7 +3,7 @@
 
 Usage: python3 build.py <profile.json> <output-folder>
 Writes README.md, assets/, scripts/activity.py and .github/workflows/refresh-profile.yml.
-Python 3.9+ standard library only.
+Python 3.10+ standard library only.
 """
 import html
 import json
@@ -269,7 +269,7 @@ class Kit:
             art = "".join(f'<path d="{line(*e)}" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>' for e in edges)
             art += "".join(f'<path class="h" d="{line(*e)}" stroke="{self.b}" stroke-width="3.5" style="animation-delay:{i * .5}s"/>' for i, e in enumerate(hot))
             art += "".join(f'<circle cx="{x}" cy="{y}" r="13" fill="{self.bg2}" stroke="{self.b if (x, y) in hot[0] else self.a}" stroke-width="3"/>' for x, y in [top] + mid)
-            art += "".join(f'<rect x="{x - 22}" y="140" width="44" height="26" rx="7" fill="{"url(#ac)" if i == pick else self.mix(.2)}" {"" if i == pick else "opacity=\'.22\'"}/>' for i, (x, _) in enumerate(leaf))
+            art += "".join(f'<rect x="{x - 22}" y="140" width="44" height="26" rx="7" fill="{"url(#ac)" if i == pick else self.mix(.2)}" opacity="{1 if i == pick else .22}"/>' for i, (x, _) in enumerate(leaf))
             return art, ".h{stroke-dasharray:140;animation:h 6s ease-in-out infinite both}@keyframes h{0%,10%{stroke-dashoffset:140}35%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}"
         if kind == "clusters":
             art = ""

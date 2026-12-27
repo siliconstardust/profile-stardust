@@ -31,7 +31,7 @@ Show me a preview before you publish anything.
 
 ## Use it without AI
 
-You need Python 3.9 or newer.
+You need Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/siliconstardust/profile-stardust
